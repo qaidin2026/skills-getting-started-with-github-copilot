@@ -65,7 +65,8 @@ def signup_for_activity(activity_name: str, email: str):
     # validate if the student is already signed up
     if email in activity["participants"]:
         raise HTTPException(status_code=400, detail="Student already signed up for this activity")  
-
+activity["participants"].append(email)activity["participants"].append(email)activity["participants"].append(email)if email in activity["participants"]:
+    raise HTTPException(status_code=409, detail="Already signed up")
     # Add student
     activity["participants"].append(email)
     return {"message": f"Signed up {email} for {activity_name}"}
